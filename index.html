@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MOET – Absensi</title>
+<link rel="icon" href="assets/logo.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="hero"><div class="hin">
+  <img class="logo" alt="Logo MOET" src="assets/logo.png">
+  <div>
+    <h1>MOET</h1>
+    <p class="tag">Member of Eighteen · Absensi Angkatan</p>
+    <span class="dt" id="today"></span>
+  </div>
+</div></header>
+
+<main>
+  <button id="backBtn" class="bk" hidden>← Kembali</button>
+
+  <div class="card" id="home">
+    <h2>Mau masuk sebagai apa?</h2>
+    <div class="choice">
+      <button class="ch" id="goUser"><span class="ico">🎱</span><b>Peserta</b></button>
+      <button class="ch" id="goAdmin"><span class="ico">🎱</span><b>Admin</b></button>
+    </div>
+  </div>
+
+  <section class="slider" id="slider" aria-roledescription="carousel" aria-label="Slide MOET">
+    <div class="sl-track" id="slTrack"></div>
+    <button class="sl-nav prev" id="slPrev" aria-label="Sebelumnya">‹</button>
+    <button class="sl-nav next" id="slNext" aria-label="Berikutnya">›</button>
+    <div class="sl-dots" id="slDots"></div>
+  </section>
+
+  <div class="card" id="pinBox" hidden>
+    <h2>🔑 Login Admin</h2>
+    <div class="grid"><div><label for="pinIn">PIN</label><input id="pinIn" type="password" autocomplete="off"></div></div>
+    <div class="row"><button id="pinGo" class="b-save">Masuk</button></div>
+    <div class="msg" id="pinMsg"></div>
+  </div>
+
+  <div id="userView" hidden>
+    <div class="card">
+      <h2>📝 Form Absensi</h2>
+      <div class="grid">
+        <div><label for="noUrut">No. Urut</label><input id="noUrut" type="number" min="1" inputmode="numeric"></div>
+        <div><label for="nama">Nama</label><input id="nama" autocomplete="name"></div>
+        <div><label for="jk">Jenis Kelamin</label>
+          <select id="jk"><option value="">Pilih…</option><option>Laki-laki</option><option>Perempuan</option></select></div>
+        <div><label for="hp">No. HP</label><input id="hp" type="tel" autocomplete="tel"></div>
+        <div class="full"><label for="email">Email</label><input id="email" type="email" autocomplete="email"></div>
+        <div class="full"><label for="alamat">Alamat</label><textarea id="alamat" autocomplete="street-address"></textarea></div>
+      </div>
+      <div class="row">
+        <button id="hadirBtn" class="b-hadir">✓ Hadir</button>
+        <button id="tidakBtn" class="b-tidak">✕ Tidak Hadir</button>
+      </div>
+      <div class="msg" id="msg"></div>
+    </div>
+  </div>
+
+  <div id="adminView" hidden>
+    <div class="stats">
+      <div class="stat"><b id="sAll">0</b><span>Total peserta</span></div>
+      <div class="stat h"><b id="sH">0</b><span>Hadir hari ini</span></div>
+      <div class="stat t"><b id="sT">0</b><span>Tidak hadir</span></div>
+      <div class="stat p"><b id="sB">0</b><span>Belum absen</span></div>
+    </div>
+    <div class="card">
+      <h2>👥 Daftar Peserta <span class="mu" id="count"></span></h2>
+      <div class="row" style="margin:0 0 12px"><button id="refBtn" class="b-save">↻ Muat ulang</button></div>
+      <div class="wrap">
+        <table>
+          <thead><tr><th>No.</th><th>Nama</th><th>Jenis Kelamin</th><th>No. HP</th><th>Alamat</th><th>Email</th><th>Hari Ini</th><th></th></tr></thead>
+          <tbody id="rows"></tbody>
+        </table>
+      </div>
+      <div class="msg" id="admMsg"></div>
+    </div>
+  </div>
+
+  <footer>MOET · Member of Eighteen</footer>
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
