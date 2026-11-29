@@ -60,6 +60,12 @@ function formData() {
   };
 }
 
+function resetForm() {
+  ["noUrut", "nama", "hp", "email", "alamat"].forEach((id) => { $(id).value = ""; });
+  $("jk").value = "";
+  say("msg", "");
+}
+
 async function submit(status) {
   const f = formData();
   if (!(f.noUrut > 0)) return say("msg", "No. urut wajib diisi.", "e");
@@ -68,12 +74,14 @@ async function submit(status) {
 
   $("hadirBtn").disabled = $("tidakBtn").disabled = true;
   say("msg", "Mengirim…");
+  let sukses = false;
   try {
     const r = await rpc("submit_absensi", {
       p_no_urut: f.noUrut, p_nama: f.nama, p_jk: f.jk, p_hp: f.hp,
       p_alamat: f.alamat, p_email: f.email, p_status: status,
     });
     if (r && r.ok) {
+      sukses = true;
       say("msg", status === "Hadir" ? "Kehadiran dicatat. Terima kasih!" : "Status tidak hadir dicatat.", "g");
     } else {
       say("msg", (r && r.error) || "Gagal mengirim.", "e");
@@ -81,7 +89,16 @@ async function submit(status) {
   } catch (e) {
     say("msg", "Gagal terhubung ke server. Coba lagi.", "e");
   }
-  $("hadirBtn").disabled = $("tidakBtn").disabled = false;
+  if (sukses) {
+    // keluar otomatis: kosongkan form dan kembali ke halaman awal
+    setTimeout(() => {
+      resetForm();
+      $("hadirBtn").disabled = $("tidakBtn").disabled = false;
+      show("home");
+    }, 2000);
+  } else {
+    $("hadirBtn").disabled = $("tidakBtn").disabled = false;
+  }
 }
 $("hadirBtn").onclick = () => submit("Hadir");
 $("tidakBtn").onclick = () => submit("Tidak Hadir");
